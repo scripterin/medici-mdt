@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE MDT - SYSTEM OFFLINE</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="maintenance-container">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+
+        <div class="logo-placeholder">ECLIPSE MDT</div>
+        <h1>Sistem în Mentenanță / Actualizare</h1>
+        
+        <div class="scan-line-container">
+            <div class="status-text">Lansare oficială în:</div>
+            
+            <div class="countdown-container">
+                <div class="timer">
+                    <div class="time-segment">
+                        <span id="days">00</span>
+                        <label>ZILE</label>
+                    </div>
+                    <div class="time-segment">
+                        <span id="hours">00</span>
+                        <label>ORE</label>
+                    </div>
+                    <div class="time-segment">
+                        <span id="minutes">00</span>
+                        <label>MIN</label>
+                    </div>
+                    <div class="time-segment">
+                        <span id="seconds">00</span>
+                        <label>SEC</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-bar"></div>
+        </div>
+
+        <div class="info-grid">
+            <p>STATUS: <span style="color: #ff3131;">RESTRICȚIONAT</span></p>
+            <p>ENCRIPȚIE: <span style="color: var(--neon-cyan);">MIL-SPEC</span></p>
+        </div>
+        
+        <div class="warning-box">
+            Sistemul MDT v2.0 este în curs de implementare. Toate terminalele medicale sunt temporar suspendate.
+        </div>
+
+        <div class="footer-wait">
+            &copy; 2026 ECLIPSE MEDICAL TOWER - ROMANIA
+        </div>
+    </div>
+
+    <script>
+        // Setăm data țintă: 3 Martie 2026, 12:30:00 (Ora României)
+        const targetDate = new Date("March 3, 2026 12:30:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.querySelector(".countdown-container").innerHTML = "<span style='color: var(--neon-cyan); letter-spacing: 2px;'>SISTEM ONLINE</span>";
+                return;
+            }
+
+            // Calcule de timp
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Afișare cu formatare (ex: 05 în loc de 5)
+            document.getElementById("days").innerText = d.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+        }
+
+        // Pornim update-ul la fiecare secundă
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Apelăm o dată la început ca să nu apară 00-00-00 la refresh
+    </script>
+
+</body>
+</html>

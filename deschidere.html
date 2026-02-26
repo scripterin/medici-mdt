@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDT Medical - Sistem Rapoarte Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <section class="column">
+            <h2 class="section-title">Identificare Pacient</h2>
+            <div class="input-group">
+                <label>Nume Pacient</label>
+                <input type="text" id="nume" placeholder="Ex: Dorel Manciu" oninput="generareLive()">
+                
+                <label>ID / CNP</label>
+                <input type="text" id="id_pacient" placeholder="Ex: 14219" oninput="generareLive()">
+                
+                <label>Gen Pacient</label>
+                <div class="selector-row">
+                    <button type="button" class="btn-gen" onclick="setGen('Masculin', this)">MASCULIN</button>
+                    <button type="button" class="btn-gen" onclick="setGen('Feminin', this)">FEMININ</button>
+                </div>
+
+                <label>Locație Intervenție</label>
+                <div class="input-locatie-container">
+                    <input type="text" id="locatie" placeholder="Caută strada..." 
+                           onfocus="toggleDatalist(true)" 
+                           onblur="setTimeout(()=>toggleDatalist(false), 200)"
+                           oninput="generareLive()">
+                    
+                    <div id="custom-dropdown" class="datalist-custom">
+                        <div class="datalist-item" onclick="selectStrada('Prosperity Street')">Prosperity Street</div>
+                        <div class="datalist-item" onclick="selectStrada('Vinewood Boulevard')">Vinewood Boulevard</div>
+                        <div class="datalist-item" onclick="selectStrada('South Rockford Drive')">South Rockford Drive</div>
+                        <div class="datalist-item" onclick="selectStrada('Abbey Lane')">Abbey Lane</div>
+                        <div class="datalist-item" onclick="selectStrada('Boulevard Del Perro')">Boulevard Del Perro</div>
+                        <div class="datalist-item" onclick="selectStrada('Pillbox Hill')">Pillbox Hill</div>
+                        <div class="datalist-item" onclick="selectStrada('Strawberry Avenue')">Strawberry Avenue</div>
+                        <div class="datalist-item" onclick="selectStrada('Mission Row')">Mission Row</div>
+                        <div class="datalist-item" onclick="selectStrada('Vespucci Boulevard')">Vespucci Boulevard</div>
+                    </div>
+                </div>
+
+                <label>Nume Medic Responsabil</label>
+                <input type="text" id="medic" placeholder="Nume + Prenume" oninput="generareLive()">
+            </div>
+        </section>
+
+        <section class="column">
+            <h2 class="section-title">Detalii Constatare</h2>
+            <div class="grid-buttons">
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Accident Rutier', this)">Accident Rutier</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Plaga Impuscata', this)">Plagă Împușcată</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Stop Cardio', this)">Stop Cardio</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Supradoza', this)">Supradoză</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Fractura', this)">Fractură</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Consult', this)">Consult Rutină</button>
+
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Luxatie', this)">Mână/Picior Luxat</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Accident Masina/Moto', this)">Accident Mașină/Moto</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Explozie Benzinarie', this)">Explozie Benzinărie</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Cai Respiratorii Blocate', this)">Căi Respiratorii Blocate</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Soc Anafilactic', this)">Șoc Anafilactic</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Dureri Insuportabile', this)">Dureri Insuportabile</button>
+                <button type="button" class="btn-diag" onclick="selecteazaCaz('Pacient Inecat', this)">Pacient Înecat</button>
+            </div>
+
+            <div class="protocol-section">
+                <h2 class="section-title">Protocol Final</h2>
+                <label class="label-small">Dorește transport la spital?</label>
+                <div class="selector-row">
+                    <button type="button" class="btn-transport" onclick="setTransport('DA', this)">DA</button>
+                    <button type="button" class="btn-transport" onclick="setTransport('NU', this)">NU</button>
+                </div>
+
+                <div id="selectie-spital-container" style="display: none; margin-top: 15px;">
+                    <label class="label-small">Destinație Spital</label>
+                    <div class="input-locatie-container">
+                        <input type="text" id="spital_destinatie" placeholder="Alege spitalul..." 
+                               onfocus="toggleSpitalList(true)" 
+                               onblur="setTimeout(()=>toggleSpitalList(false), 200)"
+                               readonly>
+                        
+                        <div id="spital-dropdown" class="datalist-custom">
+                            <div class="datalist-item" onclick="selectSpital('Eclipse Medical Tower')">Eclipse Medical Tower</div>
+                            <div class="datalist-item" onclick="selectSpital('Spitalul Sandy Shores')">Spitalul Sandy Shores</div>
+                            <div class="datalist-item" onclick="selectSpital('Spitalul Paleto Bay')">Spitalul Paleto Bay</div>
+                            <div class="datalist-item" onclick="selectSpital('Spitalul Roxwood')">Spitalul Roxwood</div>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="label-small space-top">Cost Tratament ($)</label>
+                <input type="number" id="cost-tratament" value="0" oninput="generareLive()" class="input-cost">
+            </div>
+        </section>
+
+        <section class="column">
+            <h2 class="section-title">Raport Medical Generat</h2>
+            <div class="report-box">
+                <textarea id="raport-final" spellcheck="false" readonly></textarea>
+                <div class="footer-buttons">
+                    <button id="btn-copy-titles" onclick="copiazaTitlu()">Copiază Titluri</button>
+                    <button id="btn-copy-desc" onclick="copiazaText()">Copiază Descriere</button>
+                    <button id="btn-reset" onclick="reseteazaFormular()">Resetează Formular</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">CONFIRMARE ACȚIUNE</div>
+            <p>Ești sigur că vrei să ștergi raportul curent? Datele nu vor putea fi recuperate.</p>
+            <div class="modal-footer">
+                <button class="modal-btn-confirm" onclick="confirmReset()">CONFIRMĂ RESETAREA</button>
+                <button class="modal-btn-cancel" onclick="closeModal()">ANULEAZĂ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
